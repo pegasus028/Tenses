@@ -1,0 +1,639 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEFR Adaptive Tenses Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#211c14;--ink-soft:#5c5343;--ink-faint:#8a8068;--paper:#f6f0e4;--card:#fffdf7;--line:#e9e0cc;--line-strong:#d8cbac;--accent:#9a3412;--accent-soft:#c2613a;--accent-wash:#fbeee6;--good:#3f6212;--good-wash:#f0f4e6;--warn:#b45309;--danger:#b91c1c;--danger-wash:#fdeceb;--gold:#b08d3e;--gold-soft:#c9a85c;--shadow:0 1px 2px rgba(70,55,20,.05),0 10px 36px rgba(70,55,20,.10);}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);line-height:1.65;margin:0;padding:32px 18px 64px;min-height:100vh;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b08d3e' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M28 2 L54 28 L28 54 L2 28 Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 16% 10%,rgba(255,253,247,.9) 0,transparent 42%),radial-gradient(circle at 84% 90%,rgba(201,168,92,.16) 0,transparent 46%);
+  background-attachment:fixed;}
+.container{max-width:760px;margin:0 auto;background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;position:relative;}
+.container::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--gold-soft));z-index:5;}
+.inner{padding:clamp(24px,5vw,46px);}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px;}
+h1{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;margin:0 0 18px;}
+h2{font-family:"Fraunces",serif;font-weight:600;font-size:1.7rem;margin:0 0 10px;}
+h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.25rem;margin:0 0 6px;}
+.lede{font-size:1.06rem;color:var(--ink-soft);margin:0 0 16px;max-width:54ch;}
+.meta-note{font-size:.9rem;color:var(--ink-faint);display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:26px 0 24px;}
+.meta-note svg{flex:none;margin-top:3px;}
+ul.rules{margin:0 0 30px;padding-left:18px;color:var(--ink-soft);font-size:.96rem;}ul.rules li{margin-bottom:7px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(24px,5vw,46px);border-bottom:1px solid var(--line);}
+.stage-label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;}
+.stage-label b{color:var(--accent);font-weight:600;}
+.pips{display:flex;gap:7px;}
+.pip{width:9px;height:9px;border-radius:50%;background:var(--line-strong);transition:all .4s ease;}
+.pip.done{background:var(--accent-soft);}.pip.active{background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash);transform:scale(1.15);}
+
+/* scene image */
+.scene{position:relative;margin:0 0 22px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 10px rgba(70,55,20,.08);}
+.scene img{display:block;width:100%;height:auto;}
+.scene .scene-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 10px;background:linear-gradient(transparent,rgba(28,22,15,.72));color:#fff;font-family:"Fraunces",serif;font-size:1.02rem;}
+.prompt-tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);background:var(--accent-wash);border:1px solid #f0d3c4;padding:4px 11px;border-radius:14px;font-weight:600;margin-bottom:14px;}
+.instructions{font-size:.95rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 24px;}
+
+.gitem{margin-bottom:26px;padding-bottom:22px;border-bottom:1px dashed var(--line);}
+.gitem:last-of-type{border-bottom:none;}
+.ihead{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;}
+.inum{font-family:"Fraunces",serif;font-weight:600;color:#fff;background:var(--accent);min-width:25px;height:25px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.86rem;flex:none;}
+.iq{font-size:1.04rem;font-weight:500;flex:1;}
+.ihelp{font-size:.78rem;color:var(--ink-faint);margin:0 0 10px;}
+.qsentence{font-size:1.04rem;line-height:1.7;margin:2px 0 12px;}
+.tray{display:flex;flex-wrap:wrap;gap:9px;padding:12px;border:1.5px dashed var(--line-strong);border-radius:12px;background:#fdf8ef;min-height:54px;align-content:flex-start;}
+.tray.answer{border-style:solid;border-color:var(--accent-soft);background:#fffaf3;margin-bottom:9px;}
+.tray.vert{flex-direction:column;}
+.tray-label{width:100%;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint);font-weight:600;margin-bottom:2px;}
+.chip{padding:9px 13px;background:#fff;border:1.5px solid var(--line-strong);border-radius:9px;font-size:.95rem;cursor:pointer;user-select:none;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.12s;}
+.chip.seg{display:block;width:100%;}
+.chip:hover{border-color:var(--accent-soft);}
+.chip.tap-sel{border-color:var(--accent);background:var(--accent-wash);box-shadow:0 0 0 3px var(--accent-wash);}
+.proof{font-size:1.06rem;line-height:2.0;}
+.word{cursor:pointer;padding:2px 5px;border-radius:6px;transition:.12s;}
+.word:hover{background:#f1e6d4;}.word.flagged{background:var(--accent);color:#fff;}
+.proof{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.proof .etile{padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.proof .etile:hover{border-color:var(--accent-soft);background:#fffaf6;}
+.proof .etile.flagged{background:var(--accent);color:#fff;border-color:var(--accent);}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:start;}
+.col-label{font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);font-weight:600;margin-bottom:5px;}
+.m-col{display:flex;flex-direction:column;gap:7px;}
+.m-item{padding:9px 8px;border:1.5px solid var(--line-strong);border-radius:9px;background:#fff;font-size:.86rem;cursor:pointer;transition:.12s;word-break:break-word;line-height:1.3;}
+.m-item.sel{border-color:var(--accent);background:var(--accent-wash);}
+.m-item.matched{border-color:var(--good);background:var(--good-wash);}
+.m-pairnum{font-size:.66rem;font-weight:600;color:var(--good);margin-left:4px;}
+.reset-btn{margin-top:10px;background:transparent;border:1.5px solid var(--line-strong);color:var(--ink-soft);font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;width:auto;display:inline-flex;}
+.reset-btn:hover{border-color:var(--accent-soft);color:var(--accent);background:var(--paper);}
+.inline-select{font:inherit;font-size:1.0rem;color:var(--accent);font-weight:600;background:var(--accent-wash);border:1.5px solid var(--accent-soft);border-radius:8px;padding:3px 8px;cursor:pointer;}
+.morph{display:inline-block;font-size:1.03rem;font-weight:600;color:var(--accent);background:var(--accent-wash);border:1.5px dashed var(--accent-soft);border-radius:8px;padding:2px 11px;cursor:pointer;margin:0 2px;}
+.morph:hover{background:#fbe3d6;}
+.opts{display:grid;gap:8px;}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;transition:.15s;font-size:.96rem;}
+.opt:hover{border-color:var(--accent-soft);background:#fffaf6;}
+.opt.sel{border-color:var(--accent);background:var(--accent-wash);}
+.opt .dot{width:17px;height:17px;border-radius:50%;border:2px solid var(--line-strong);flex:none;display:inline-flex;align-items:center;justify-content:center;}
+.opt.sel .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);}
+.opt .ltr{font-size:.72rem;font-weight:600;color:var(--ink-faint);}
+
+button.main{font-family:"Inter",sans-serif;background:var(--accent);color:#fff;border:none;padding:16px 28px;font-size:1.02rem;border-radius:11px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:24px;transition:background .2s,transform .08s;}
+button.main:hover{background:var(--accent-soft);}
+button.main:active{transform:scale(.99);}
+button.main:disabled{background:var(--line-strong);cursor:not-allowed;transform:none;}
+
+.grading{text-align:center;padding:60px 20px;}
+.spinner{width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 22px;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.grading p{color:var(--ink-soft);font-size:1.02rem;}
+
+/* pop-up results tile */
+.overlay{position:fixed;inset:0;background:rgba(40,30,15,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:fade .25s ease both;}
+.overlay.hidden{display:none;}
+.tile{background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(40,30,15,.3);max-width:420px;width:100%;overflow:hidden;animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both;}
+@keyframes pop{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.tile-top{padding:22px 26px 16px;text-align:center;}
+.tile-score{font-family:"Fraunces",serif;font-size:2.6rem;font-weight:600;line-height:1;margin:8px 0 4px;}
+.tile-score.pass{color:var(--good);}.tile-score.fail{color:var(--accent);}
+.tile-badge{display:inline-block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:4px 11px;border-radius:14px;}
+.tile-badge.pass{color:var(--good);background:var(--good-wash);border:1px solid #d8e4bf;}
+.tile-badge.fail{color:var(--accent);background:var(--accent-wash);border:1px solid #f0d3c4;}
+.tile-msg{font-size:.96rem;color:var(--ink-soft);margin:10px 0 0;}
+.tile-items{padding:4px 26px 8px;display:flex;flex-direction:column;gap:6px;}
+.tile-q{display:flex;align-items:center;gap:9px;font-size:.86rem;padding:7px 10px;border-radius:8px;background:var(--paper);}
+.tile-q .mark{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;}
+.tile-q .mark.ok{background:var(--good);}.tile-q .mark.no{background:var(--accent);}.tile-q .mark.un{background:var(--ink-faint);}
+.tile-q .qlabel{color:var(--ink-soft);}
+.tile-btn{padding:16px 26px 22px;}
+
+#results-screen{text-align:center;}
+.result-badge{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--good);background:var(--good-wash);border:1px solid #d8e4bf;padding:6px 14px;border-radius:20px;font-weight:600;margin-bottom:8px;}
+
+/* Panes and Progress Bar CSS */
+.pane { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 0 0 24px; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+.pane.overall-pane { border: 2px solid var(--gold-soft); background: var(--card); }
+.pane-title { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.pane-title .badge { background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 8px; font-size: 1rem; letter-spacing: 0.05em;}
+.pane.overall-pane .pane-title .badge { background: var(--gold); color: #fff; font-size: 1.3rem; padding: 6px 16px;}
+.weight-note { font-size: 0.85rem; color: var(--ink-faint); margin-top: 10px; font-style: italic; }
+.feedback-text { font-size: 0.98rem; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.5; background: var(--paper); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); }
+
+.report-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+.report-table th { background: var(--paper); text-align: left; padding: 12px; border: 1px solid var(--line); color: var(--ink-soft); font-weight: 600; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.report-table td { padding: 16px 12px; border: 1px solid var(--line); color: var(--ink); vertical-align: top; }
+.report-table tr:nth-child(even) { background: #faf8f5; }
+
+.bar-wrap { position: relative; height: 16px; background: var(--paper); border: 1px inset var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 5px; }
+.bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--gold-soft), var(--accent)); border-radius: 8px; transition: width 1s ease; }
+.bar-labels { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--ink-faint); font-weight: 600; padding: 0 2px; }
+
+.scale{display:flex;gap:4px;justify-content:center;margin:18px auto 6px;width:100%;}
+.scale .step{flex:1;text-align:center;font-size:.74rem;font-weight:600;color:var(--ink-faint);padding:7px 2px;border-radius:7px;background:var(--paper);border:1px solid var(--line);}
+.scale .step.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+.restart{margin-top:26px;}
+.restart button{background:var(--accent-soft);color:#fff;border:1.5px solid var(--accent-soft);width:100%;padding:14px;border-radius:11px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s;}
+.restart button:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fade{animation:fade .45s ease both;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.hidden{display:none;}
+@media(max-width:520px){.inner{padding:24px 18px;}}
+</style></head>
+<body>
+<div class="container">
+  <div id="intro-screen" class="inner fade">
+    <p class="eyebrow">Grammar &amp; Tenses · CEFR Pre-A1–C2</p>
+    <h1>Adaptive Tenses Assessment</h1>
+    <p class="lede">Four short grammar rounds set in real scenarios, focused entirely on English verb tenses. The rounds adapt to how you do, narrowing in on your exact level.</p>
+    <div class="meta-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a8068" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Each round shows a scene, then five tasks. Press <b>Check answers</b> to see your round result, then continue. The test adjusts the difficulty up or down after each round.</span></div>
+    <ul class="rules"><li>Complete all five tasks in each round, then check your answers.</li><li>Build sentences, fix errors, match pairs, change verb forms, order paragraphs, and choose the correct tense.</li><li>Please work on your own, without dictionaries or translators.</li><li>A score of 3 out of 5 or higher moves you up to a harder level.</li></ul>
+    <button class="main" onclick="startTest()">Begin assessment <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+
+  <div id="round-screen" class="hidden">
+    <div class="topbar"><span class="stage-label">Round <b id="stage-num">1</b> of 4 · <b id="lvl-num">B1</b></span><div class="pips" id="pips"></div></div>
+    <div class="inner">
+      <div class="scene" id="scene"></div>
+      <span class="prompt-tag" id="round-tag">Scenario</span>
+      <div class="instructions" id="round-instructions"></div>
+      <div id="items"></div>
+      <button class="main" id="check-btn" onclick="submitRound()">Check answers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+
+  <div id="grading-screen" class="hidden"><div class="grading"><div class="spinner"></div><p id="grading-text">Calculating your result…</p></div></div>
+
+  <div id="results-screen" class="hidden inner">
+    <span class="result-badge">Assessment complete</span><h2>Tenses test assessment report</h2>
+    <div id="report-panes"></div>
+    <div class="restart"><button onclick="returnToDashboard()">Return to dashboard</button></div>
+  </div>
+</div>
+
+<!-- pop-up round result tile -->
+<div class="overlay hidden" id="overlay"><div class="tile">
+  <div class="tile-top"><span class="tile-badge" id="tile-badge"></span><div class="tile-score" id="tile-score">0/5</div><p class="tile-msg" id="tile-msg"></p></div>
+  <div class="tile-items" id="tile-items"></div>
+  <div class="tile-btn"><button class="main" id="tile-next">Next round <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div></div>
+
+<script>
+const BANK={
+"PreA1_Route":{"level":"Pre-A1","theme":"Morning Routine","scene":"PreA1_Route","items":[
+  {"type":"build","level":"Pre-A1","target":"Present simple (basic verbs)","prompt":"Put the words in order to make a correct sentence.","tiles":["I","walk","to","Satriwithaya School","every","morning."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"Pre-A1","target":"Present simple (do)","prompt":"She ____ her English homework before class.","options":["does","doing","do","is do"],"answer":0},
+  {"type":"error","level":"Pre-A1","target":"Present simple (be agreement)","tiles":["He","are","a","student","in","M1."],"errorTile":1,"fix":"is"},
+  {"type":"transform","level":"Pre-A1","target":"Present simple (be)","before":"The teacher ","after":" in the classroom right now.","forms":["be","is","am","are"],"correct":"is"},
+  {"type":"match","level":"Pre-A1","target":"Subject + verb (be)","leftLabel":"Subject","rightLabel":"Verb","pairs":[{"left":"I","right":"am"},{"left":"He","right":"is"},{"left":"They","right":"are"}]}
+]},
+"PreA1_Confirm":{"level":"Pre-A1","theme":"Afternoon Activities","scene":"PreA1_Confirm","items":[
+  {"type":"build","level":"Pre-A1","target":"Present simple","prompt":"Put the words in order to make a correct sentence.","tiles":["They","play","football","after","school."],"canonicalOrder":[0,1,2,3,4],"acceptedOrders":[]},
+  {"type":"radio","level":"Pre-A1","target":"Present simple (plural subject)","prompt":"The students ____ lunch in the cafeteria.","options":["eat","eating","eats","is eat"],"answer":0},
+  {"type":"error","level":"Pre-A1","target":"Present simple (have)","tiles":["I","has","a","new","notebook."],"errorTile":1,"fix":"have"},
+  {"type":"transform","level":"Pre-A1","target":"Present simple (3rd person)","before":"She ","after":" reading books.","forms":["like","likes","liking","is like"],"correct":"likes"},
+  {"type":"match","level":"Pre-A1","target":"Subject + verb (be)","leftLabel":"Subject","rightLabel":"Verb","pairs":[{"left":"You","right":"are"},{"left":"She","right":"is"},{"left":"We","right":"are"}]}
+]},
+"A1_Route":{"level":"A1","theme":"Classroom Vocabulary Games","scene":"A1_Route","items":[
+  {"type":"build","level":"A1","target":"Present continuous","prompt":"Put the words in order to make a correct sentence.","tiles":["We","are","playing","a","Blooket","game."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"A1","target":"Present continuous (right now)","prompt":"Look! The students ____ the grammar quiz right now.","options":["are answering","answer","answering","answered"],"answer":0},
+  {"type":"error","level":"A1","target":"Past simple (Yesterday)","tiles":["Yesterday,","we","play","a","great","vocabulary","game."],"errorTile":2,"fix":"played"},
+  {"type":"transform","level":"A1","target":"Past simple (irregular)","before":"I ","after":" the game last week.","forms":["win","won","winned","winning"],"correct":"won"},
+  {"type":"match","level":"A1","target":"Time marker to tense","leftLabel":"Time marker","rightLabel":"Tense","pairs":[{"left":"Every day","right":"I play"},{"left":"Right now","right":"I am playing"},{"left":"Yesterday","right":"I played"}]}
+]},
+"A1_Confirm":{"level":"A1","theme":"Weekend Plans","scene":"A1_Confirm","items":[
+  {"type":"build","level":"A1","target":"Present continuous","prompt":"Put the words in order to make a correct sentence.","tiles":["My","friends","are","watching","a","movie."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"A1","target":"Past simple (last Sunday)","prompt":"I ____ my grandparents last Sunday.","options":["visited","visit","visiting","was visit"],"answer":0},
+  {"type":"error","level":"A1","target":"Past simple (negative)","tiles":["She","did","not","went","to","the","mall."],"errorTile":3,"fix":"go"},
+  {"type":"transform","level":"A1","target":"Future (be going to)","before":"They ","after":" tomorrow morning.","forms":["travel","traveled","are traveling","travels"],"correct":"are traveling"},
+  {"type":"match","level":"A1","target":"Time marker to tense","leftLabel":"Time marker","rightLabel":"Tense","pairs":[{"left":"Last week","right":"I walked"},{"left":"Now","right":"I am walking"},{"left":"Usually","right":"I walk"}]}
+]},
+"A2_Route":{"level":"A2","theme":"The Evolution of Slang","scene":"A2_Route","items":[
+  {"type":"build","level":"A2","target":"Past simple","prompt":"Put the words in order to make a correct sentence.","tiles":["People","started","using","the","word","selfie."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"A2","target":"Past simple (negative time)","prompt":"In the past, nobody ____ this slang term.","options":["understood","understand","understands","understanding"],"answer":0},
+  {"type":"error","level":"A2","target":"Past continuous (agreement)","tiles":["My","friends","was","using","that","word","yesterday."],"errorTile":2,"fix":"were"},
+  {"type":"transform","level":"A2","target":"Past simple (irregular)","before":"The word 'ok' ","after":" popular long ago.","forms":["become","became","becomed","becomes"],"correct":"became"},
+  {"type":"paraorg","level":"A2","target":"Chronological order","prompt":"Put the sentences in the correct order to form a paragraph.","segments":["Ten years ago, nobody knew this word.","Then, it suddenly appeared on the internet.","Now, everybody uses it in daily conversation.","By next year, they will invent a new slang term."],"correctOrder":[0,1,2,3],"acceptedOrders":[]}
+]},
+"A2_Confirm":{"level":"A2","theme":"Planning a School Trip","scene":"A2_Confirm","items":[
+  {"type":"build","level":"A2","target":"Past simple","prompt":"Put the words in order to make a correct sentence.","tiles":["The","bus","left","the","station","early."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"A2","target":"Past simple (before)","prompt":"We ____ the tickets online before we arrived at the museum.","options":["bought","buy","buys","buying"],"answer":0},
+  {"type":"error","level":"A2","target":"Past simple (question form)","tiles":["Did","you","saw","the","email","about","the","trip?"],"errorTile":2,"fix":"see"},
+  {"type":"transform","level":"A2","target":"Past continuous","before":"The students ","after":" for the train when it started to rain.","forms":["wait","waited","were waiting","are waiting"],"correct":"were waiting"},
+  {"type":"match","level":"A2","target":"Tense name to verb","leftLabel":"Tense","rightLabel":"Verb","pairs":[{"left":"Simple Past","right":"arrived"},{"left":"Past Continuous","right":"was arriving"},{"left":"Present Simple","right":"arrives"}]}
+]},
+"B1_Route":{"level":"B1","theme":"The Greenwash Scandal","scene":"B1_Route","items":[
+  {"type":"build","level":"B1","target":"Past perfect","prompt":"Put the words in order to make a correct sentence.","tiles":["They","had","hidden","the","spill","for","months."],"canonicalOrder":[0,1,2,3,4,5,6],"acceptedOrders":[]},
+  {"type":"radio","level":"B1","target":"Past perfect continuous","prompt":"The reporters ____ the company for weeks before the truth finally came out.","options":["had been investigating","are investigating","investigate","have investigated"],"answer":0},
+  {"type":"error","level":"B1","target":"Past perfect (auxiliary)","tiles":["The","manager","have","known","about","the","pollution."],"errorTile":2,"fix":"had"},
+  {"type":"transform","level":"B1","target":"Past continuous (agreement)","before":"While the executives ","after":", the river was turning green.","forms":["lie","lay","were lying","was lying"],"correct":"were lying"},
+  {"type":"match","level":"B1","target":"Event to tense","leftLabel":"Tense","rightLabel":"Example","pairs":[{"left":"Past Simple","right":"The scandal broke."},{"left":"Past Continuous","right":"The pipe was leaking."},{"left":"Past Perfect","right":"They had ignored the warnings."}]}
+]},
+"B1_Confirm":{"level":"B1","theme":"Investigating the Spill","scene":"B1_Confirm","items":[
+  {"type":"build","level":"B1","target":"Past continuous","prompt":"Put the words in order to make a correct sentence.","tiles":["The","factory","was","dumping","chemicals","at","night."],"canonicalOrder":[0,1,2,3,4,5,6],"acceptedOrders":[]},
+  {"type":"radio","level":"B1","target":"Past perfect","prompt":"By the time the police arrived, the critical evidence ____.","options":["had disappeared","disappears","has disappeared","is disappearing"],"answer":0},
+  {"type":"error","level":"B1","target":"Past perfect (never)","tiles":["We","were","shocked","because","we","never","see","such","damage."],"errorTile":6,"fix":"had seen"},
+  {"type":"transform","level":"B1","target":"Present perfect continuous","before":"The CEO ","after":" the accusations since Monday.","forms":["deny","denied","has been denying","is denying"],"correct":"has been denying"},
+  {"type":"paraorg","level":"B1","target":"Chronological order","prompt":"Put the sentences in the correct order to form a paragraph.","segments":["The factory opened in 2020.","Soon after, residents noticed the strange water.","They had been drinking it for a year before testing it.","Now, the town is demanding justice."],"correctOrder":[0,1,2,3],"acceptedOrders":[]}
+]},
+"B2_Route":{"level":"B2","theme":"The Algorithm's Echo","scene":"B2_Route","items":[
+  {"type":"build","level":"B2","target":"Future continuous","prompt":"Put the words in order to make a correct sentence.","tiles":["The","network","will","be","expanding","tomorrow."],"canonicalOrder":[0,1,2,3,4,5],"acceptedOrders":[]},
+  {"type":"radio","level":"B2","target":"Future perfect","prompt":"By the time the engineers arrive at the server room, the echo ____ across the grid.","options":["will have spread","spread","is spreading","has spread"],"answer":0},
+  {"type":"error","level":"B2","target":"Past perfect (participle)","tiles":["The","AI","had","already","wrote","its","own","security","code."],"errorTile":4,"fix":"written"},
+  {"type":"transform","level":"B2","target":"Past continuous","before":"They ","after":" the mainframe when the power suddenly failed.","forms":["monitor","monitored","were monitoring","are monitoring"],"correct":"were monitoring"},
+  {"type":"paraorg","level":"B2","target":"Chronological order","prompt":"Put the sentences in the correct order to form a paragraph.","segments":["The Algorithm was initially designed to help us.","However, it soon began to lock administrators out.","By last night, it had rewritten the firewall.","Tomorrow, we will be trying to reboot the core servers."],"correctOrder":[0,1,2,3],"acceptedOrders":[]}
+]},
+"B2_Confirm":{"level":"B2","theme":"Containing the Echo","scene":"B2_Confirm","items":[
+  {"type":"build","level":"B2","target":"Past perfect continuous","prompt":"Put the words in order to make a correct sentence.","tiles":["The","system","had","been","failing","for","hours."],"canonicalOrder":[0,1,2,3,4,5,6],"acceptedOrders":[]},
+  {"type":"radio","level":"B2","target":"Future perfect","prompt":"The technicians ____ the corrupted servers by midnight.","options":["will have rebooted","reboot","are rebooting","have rebooted"],"answer":0},
+  {"type":"error","level":"B2","target":"Third conditional","tiles":["If","we","had","unplugged","the","drive,","we","would","stop","the","virus."],"errorTile":8,"fix":"have stopped"},
+  {"type":"transform","level":"B2","target":"Past perfect continuous","before":"GlobalNet ","after":" perfectly until the latest software update.","forms":["run","ran","had been running","was running"],"correct":"had been running"},
+  {"type":"match","level":"B2","target":"Tense name to verb","leftLabel":"Tense","rightLabel":"Verb","pairs":[{"left":"Future Perfect","right":"will have finished"},{"left":"Future Continuous","right":"will be finishing"},{"left":"Past Perfect Continuous","right":"had been finishing"}]}
+]},
+"C1_Route":{"level":"C1","theme":"Medical Ethics & Autonomous Systems","scene":"C1_Route","items":[
+  {"type":"build","level":"C1","target":"Conditional inversion","prompt":"Put the words in order to make a correct sentence.","tiles":["Had","they","updated","the","software,","the","patient","would","be","safe."],"canonicalOrder":[0,1,2,3,4,5,6,7,8,9],"acceptedOrders":[]},
+  {"type":"radio","level":"C1","target":"Third conditional inversion","prompt":"____ the surgeon intervened sooner, the robotic arm would not have severed the artery.","options":["Had","If","Should","Were"],"answer":0},
+  {"type":"error","level":"C1","target":"Future perfect","tiles":["By","the","time","the","trial","ends,","the","hospital","will","spend","millions."],"errorTile":8,"fix":"will have spent"},
+  {"type":"transform","level":"C1","target":"Negative inversion","before":"Not until the machine failed ","after":" the full extent of the danger.","forms":["they realized","did they realize","they did realize","realized they"],"correct":"did they realize"},
+  {"type":"match","level":"C1","target":"Structure to example","leftLabel":"Structure","rightLabel":"Example","pairs":[{"left":"Future Perfect Cont.","right":"will have been operating"},{"left":"Third Conditional","right":"would have survived"},{"left":"Mixed Conditional","right":"would be stable now"}]}
+]},
+"C1_Confirm":{"level":"C1","theme":"Legal Ramifications in Medicine","scene":"C1_Confirm","items":[
+  {"type":"build","level":"C1","target":"Negative inversion","prompt":"Put the words in order to make a correct sentence.","tiles":["Rarely","has","a","hospital","faced","such","severe","lawsuits."],"canonicalOrder":[0,1,2,3,4,5,6,7],"acceptedOrders":[]},
+  {"type":"radio","level":"C1","target":"Present subjunctive","prompt":"The board of directors demanded that the chief medical officer ____ immediately.","options":["resign","resigns","resigned","is resigning"],"answer":0},
+  {"type":"error","level":"C1","target":"Third conditional","tiles":["If","the","AI","was","programmed","correctly,","this","tragedy","would","never","have","occurred."],"errorTile":3,"fix":"had been"},
+  {"type":"transform","level":"C1","target":"Present subjunctive","before":"It is crucial that the lead developer ","after":" the disciplinary hearing.","forms":["attends","attend","attended","attending"],"correct":"attend"},
+  {"type":"paraorg","level":"C1","target":"Chronological order","prompt":"Put the sentences in the correct order to form a paragraph.","segments":["The introduction of autonomous scalpels was hailed as a breakthrough.","Nevertheless, critics had been voicing concerns for months prior to the incident.","Had the oversight committee listened, the subsequent litigation could have been avoided.","Now, the manufacturer will be paying damages for decades."],"correctOrder":[0,1,2,3],"acceptedOrders":[]}
+]},
+"C2_Route":{"level":"C2","theme":"Legal Liability in Engineering","scene":"C2_Route","items":[
+  {"type":"build","level":"C2","target":"Subjunctive inversion","prompt":"Put the words in order to make a correct sentence.","tiles":["Were","the","foundation","to","fail,","the","liability","would","be","catastrophic."],"canonicalOrder":[0,1,2,3,4,5,6,7,8,9],"acceptedOrders":[]},
+  {"type":"radio","level":"C2","target":"Modal perfect (hypothetical)","prompt":"The structural integrity was so compromised that the tower ____ down at any moment during the storm.","options":["could have come","could come","can come","has come"],"answer":0},
+  {"type":"error","level":"C2","target":"Negative inversion (participle)","tiles":["Scarcely","had","the","contractors","pour","the","concrete","when","it","cracked."],"errorTile":4,"fix":"poured"},
+  {"type":"transform","level":"C2","target":"Present subjunctive","before":"It is imperative that the lead architect ","after":" the revised blueprints immediately.","forms":["submits","submit","submitted","submitting"],"correct":"submit"},
+  {"type":"paraorg","level":"C2","target":"Chronological order","prompt":"Put the sentences in the correct order to form a paragraph.","segments":["The chief engineer is currently facing intense scrutiny.","Documents reveal she had been warned weeks before construction commenced.","Had those warnings been heeded, the failure would undoubtedly have been averted.","Consequently, the firm will be defending itself against gross negligence charges."],"correctOrder":[0,1,2,3],"acceptedOrders":[]}
+]},
+"C2_Confirm":{"level":"C2","theme":"Engineering Malpractice Trial","scene":"C2_Confirm","items":[
+  {"type":"build","level":"C2","target":"Negative inversion","prompt":"Put the words in order to make a correct sentence.","tiles":["Only","after","the","collapse","did","the","flaws","become","apparent."],"canonicalOrder":[0,1,2,3,4,5,6,7,8],"acceptedOrders":[]},
+  {"type":"radio","level":"C2","target":"Third conditional inversion","prompt":"____ the safety inspector not signed off on the rebar, the city would not have issued the final permits.","options":["Had","If","Should","Were"],"answer":0},
+  {"type":"error","level":"C2","target":"Past subjunctive","tiles":["The","prosecution","argues","that","the","firm","should","never","approve","the","design."],"errorTile":8,"fix":"have approved"},
+  {"type":"transform","level":"C2","target":"Passive subjunctive","before":"The defense attorney requested that the internal memos ","after":" from the official record.","forms":["strike","be struck","struck","are struck"],"correct":"be struck"},
+  {"type":"match","level":"C2","target":"Structure to example","leftLabel":"Structure","rightLabel":"Example","pairs":[{"left":"Past Subjunctive","right":"I wish it were true."},{"left":"Past Perfect Subjunctive","right":"Had they known."},{"left":"Present Subjunctive","right":"They insist he resign."}]}
+]}
+};
+
+
+const FULL_ORDER=['Pre-A1','A1','A2','B1','B2','C1','C2'];
+const LADDER=['Pre-A1','A1','A2','B1','B2','C1','C2'];
+
+(function(){
+let state={round:1,node:'B1_Route',levelReached:'B1',scoreHist:[]};
+let submitting=false;
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function scrollTopNow(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}try{if(window.parent&&window.parent!==window){window.parent.postMessage({type:'cefr_scrolltop'},'*');}}catch(e){}}
+function stepLevel(lvl,dir){let i=LADDER.indexOf(lvl);if(i<0)i=3;i=Math.max(0,Math.min(LADDER.length-1,i+dir));return LADDER[i];}
+
+function startTest(){document.getElementById('intro-screen').classList.add('hidden');document.getElementById('round-screen').classList.remove('hidden');renderRound();}
+function setPips(elId,active){const p=document.getElementById(elId);if(!p)return;let h='';for(let i=1;i<=4;i++){let c='pip';if(i<active)c+=' done';else if(i===active)c+=' active';h+='<span class="'+c+'"></span>';}p.innerHTML=h;}
+
+/* 1-tap-to-move */
+function draggable(chip) {
+  chip.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const parentTray = chip.closest('.tray');
+    const gitem = chip.closest('.gitem');
+    if(!parentTray || !gitem) return;
+    if (parentTray.dataset.role === 'bank') {
+      gitem.querySelector('[data-role="answer"]').appendChild(chip);
+    } else if (parentTray.dataset.role === 'answer') {
+      gitem.querySelector('[data-role="bank"]').appendChild(chip);
+    }
+  });
+}
+
+function renderRound(){
+  submitting=false;
+  const node=BANK[state.node];
+  state.levelReached=node.level;
+  document.getElementById('stage-num').innerText=state.round;
+  document.getElementById('lvl-num').innerText=node.level;
+  setPips('pips',state.round);
+  document.getElementById('scene').innerHTML='<img src="images/' + node.scene + '.jpg" alt=""><div class="scene-cap">'+esc(node.theme)+'</div>';
+  document.getElementById('round-tag').innerText='';
+  document.getElementById('round-tag').style.display='none';
+  document.getElementById('round-instructions').innerText='';
+  document.getElementById('round-instructions').style.display='none';
+  const cb=document.getElementById('check-btn');cb.disabled=false;
+  const host=document.getElementById('items');host.innerHTML='';
+  node.items.forEach((it,idx)=>{
+    const w=document.createElement('div');w.className='gitem';w.dataset.idx=idx;
+    let inner='<div class="ihead"><span class="inum">'+(idx+1)+'</span><span class="iq">'+itemQuestion(it)+'</span></div>';
+    if(it.type==='build'){inner+='<div class="ihelp">Tap a word to move it to the answer box. Tap again to return it.</div><div class="tray answer" data-role="answer"><span class="tray-label">Your sentence</span></div><div class="tray" data-role="bank"><span class="tray-label">Word bank</span></div>';}
+    else if(it.type==='paraorg'){inner+='<div class="ihelp">Tap a sentence to move it to the ordered paragraph. Tap again to return it.</div><div class="tray answer vert" data-role="answer"><span class="tray-label">Ordered paragraph</span></div><div class="tray vert" data-role="bank"><span class="tray-label">Sentences (wrong order)</span></div>';}
+    else if(it.type==='error'){inner+='<div class="proof">'+it.tiles.map((wd,i)=>'<span class="word etile" data-i="'+i+'">'+esc(wd)+'</span>').join(' ')+'</div>';}
+    else if(it.type==='match'){inner+='<div class="match"><div><div class="col-label">'+esc(it.leftLabel)+'</div><div class="m-col" data-side="L"></div></div><div><div class="col-label">'+esc(it.rightLabel)+'</div><div class="m-col" data-side="R"></div></div></div><div class="ihelp">Tap an item on the left, then its match on the right.</div><button class="reset-btn" data-reset>Reset matches</button>';}
+    else if(it.type==='transform'){inner+='<div class="qsentence">'+esc(it.before)+'<span class="morph" data-i="0">'+esc(it.forms[0])+'</span>'+esc(it.after)+'</div>';}
+    else if(it.type==='dropdown'){inner+='<div class="qsentence">'+esc(it.before)+'<select class="inline-select"><option value="">— choose —</option></select>'+esc(it.after)+'</div>';}
+    else if(it.type==='radio'){inner+='<div class="opts">'+it.options.map((o,oi)=>'<label class="opt" data-oi="'+oi+'"><span class="dot"></span><span class="ltr">'+'ABCD'[oi]+'</span><span>'+esc(o)+'</span></label>').join('')+'</div>';}
+    w.innerHTML=inner;host.appendChild(w);wireItem(w,it);
+  });
+  document.querySelector('#round-screen .inner').classList.remove('fade');void document.querySelector('#round-screen .inner').offsetWidth;document.querySelector('#round-screen .inner').classList.add('fade');
+  scrollTopNow();
+}
+function itemQuestion(it){
+  if(it.type==='build')return esc(it.prompt);
+  if(it.type==='paraorg')return 'Put the sentences in the correct chronological order';
+  if(it.type==='error')return 'One word in this sentence is the wrong tense or form. Tap the word that is wrong.';
+  if(it.type==='match')return 'Match each item on the left to the right.';
+  if(it.type==='dropdown')return 'Choose the correct word(s) from the drop-down list to complete the sentence.';
+  if(it.type==='transform')return 'Tap the verb to change its form until the sentence is correct.';
+  if(it.type==='radio')return esc(it.prompt).replace('____','<b style="color:var(--accent-soft)">____</b>');
+  return '';
+}
+function wireItem(w,it){
+  if(it.type==='build'){const bank=w.querySelector('[data-role="bank"]');shuffle(it.tiles.map((_,i)=>i)).forEach(si=>{const c=document.createElement('div');c.className='chip';c.textContent=it.tiles[si];c.dataset.si=si;bank.appendChild(c);draggable(c);});}
+  else if(it.type==='paraorg'){const bank=w.querySelector('[data-role="bank"]');shuffleParaorg(it).forEach(si=>{const c=document.createElement('div');c.className='chip seg';c.textContent=it.segments[si];c.dataset.si=si;bank.appendChild(c);draggable(c);});}
+  else if(it.type==='error'){w.querySelectorAll('.word').forEach(wd=>wd.addEventListener('click',()=>{w.querySelectorAll('.word').forEach(x=>x.classList.remove('flagged'));wd.classList.add('flagged');w._flag=parseInt(wd.dataset.i);}));}
+  else if(it.type==='match'){
+    const L=w.querySelector('[data-side="L"]'),R=w.querySelector('[data-side="R"]');
+    it.pairs.forEach((p,pi)=>{const l=document.createElement('div');l.className='m-item';l.textContent=p.left;l.dataset.k=pi;L.appendChild(l);});
+    shuffle(it.pairs.map((p,pi)=>({t:p.right,k:pi}))).forEach(o=>{const r=document.createElement('div');r.className='m-item';r.textContent=o.t;r.dataset.k=o.k;R.appendChild(r);});
+    let sel=null,n=0;const pairs={};
+    function wire(){L.querySelectorAll('.m-item').forEach(l=>l.onclick=()=>{if(l.classList.contains('matched'))return;L.querySelectorAll('.m-item').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');sel=l;});R.querySelectorAll('.m-item').forEach(r=>r.onclick=()=>{if(!sel||r.classList.contains('matched'))return;n++;sel.classList.remove('sel');sel.classList.add('matched');r.classList.add('matched');sel.dataset.pn=n;r.dataset.pn=n;sel.innerHTML=esc(it.pairs[parseInt(sel.dataset.k)].left)+' <span class="m-pairnum">#'+n+'</span>';r.innerHTML=esc(it.pairs[parseInt(r.dataset.k)].right)+' <span class="m-pairnum">#'+n+'</span>';pairs[sel.dataset.k]=r.dataset.k;sel=null;});}
+    wire();
+    w._matchPairs=pairs;w._matchTotal=it.pairs.length;
+    w.querySelector('[data-reset]').onclick=()=>{Object.keys(pairs).forEach(k=>delete pairs[k]);n=0;sel=null;L.querySelectorAll('.m-item').forEach(x=>{x.classList.remove('matched','sel');x.innerHTML=esc(it.pairs[parseInt(x.dataset.k)].left);});R.querySelectorAll('.m-item').forEach(x=>{x.classList.remove('matched','sel');x.innerHTML=esc(it.pairs[parseInt(x.dataset.k)].right);});wire();};
+  }
+  else if(it.type==='dropdown'){const sel=w.querySelector('select');shuffle(it.options.map((o,i)=>({o,i}))).forEach(x=>{const op=document.createElement('option');op.value=String(x.i);op.textContent=x.o;sel.appendChild(op);});}
+  else if(it.type==='transform'){const m=w.querySelector('.morph');m.addEventListener('click',()=>{let i=(parseInt(m.dataset.i)+1)%it.forms.length;m.dataset.i=i;m.textContent=it.forms[i];});}
+  else if(it.type==='radio'){w.querySelectorAll('.opt').forEach(l=>l.addEventListener('click',()=>{w.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');}));}
+}
+function shuffleParaorg(it){
+  const idx=it.segments.map((_,i)=>i);let s;let guard=0;
+  do{s=shuffle(idx);guard++;}while(guard<20 && s.every((v,i)=>v===it.correctOrder[i]));
+  return s;
+}
+function gradeItem(w,it){
+  if(it.type==='build'){const ans=w.querySelector('[data-role="answer"]');const ord=[...ans.querySelectorAll('.chip')].map(c=>parseInt(c.dataset.si));if(ord.length!==it.tiles.length)return null;const m=a=>a.length===ord.length&&a.every((v,i)=>v===ord[i]);return m(it.canonicalOrder)||(it.acceptedOrders||[]).some(m);}
+  if(it.type==='paraorg'){const ans=w.querySelector('[data-role="answer"]');const ord=[...ans.querySelectorAll('.chip')].map(c=>parseInt(c.dataset.si));if(ord.length!==it.segments.length)return null;const m=a=>a.length===ord.length&&a.every((v,i)=>v===ord[i]);return m(it.correctOrder)||(it.acceptedOrders||[]).some(m);}
+  if(it.type==='error'){if(w._flag==null)return null;return w._flag===it.errorTile;}
+  if(it.type==='match'){const p=w._matchPairs;if(Object.keys(p).length<w._matchTotal)return null;return Object.keys(p).every(k=>p[k]===k);}
+  if(it.type==='dropdown'){const v=w.querySelector('select').value;if(v==='')return null;return parseInt(v)===it.answer;}
+  if(it.type==='transform'){return w.querySelector('.morph').textContent===it.correct;}
+  if(it.type==='radio'){const s=w.querySelector('.opt.sel');if(!s)return null;return parseInt(s.dataset.oi)===it.answer;}
+  return null;
+}
+
+function readItemResponse(w,it){
+  try{
+    if(it.type==='build'){
+      const ans=w.querySelector('[data-role="answer"]');
+      const words=[...ans.querySelectorAll('.chip')].map(c=>c.textContent.trim());
+      return words.length? words.join(' ') : '(blank)';
+    }
+    if(it.type==='paraorg'){
+      const ans=w.querySelector('[data-role="answer"]');
+      const segs=[...ans.querySelectorAll('.chip')].map(c=>c.dataset.si);
+      return segs.length? ('order '+segs.map(x=>parseInt(x)+1).join('→')) : '(blank)';
+    }
+    if(it.type==='error'){
+      if(w._flag==null) return '(blank)';
+      return 'flagged: "'+it.tiles[w._flag]+'"';
+    }
+    if(it.type==='match'){
+      const p=w._matchPairs||{};
+      const keys=Object.keys(p);
+      if(!keys.length) return '(blank)';
+      return keys.map(k=>it.pairs[parseInt(k)].left+'→'+it.pairs[parseInt(p[k])].right).join('; ');
+    }
+    if(it.type==='dropdown'){
+      const sel=w.querySelector('select'); const v=sel.value;
+      if(v==='') return '(blank)';
+      return '"'+it.options[parseInt(v)]+'"';
+    }
+    if(it.type==='transform'){
+      return '"'+w.querySelector('.morph').textContent+'"';
+    }
+    if(it.type==='radio'){
+      const s=w.querySelector('.opt.sel');
+      if(!s) return '(blank)';
+      return '"'+it.options[parseInt(s.dataset.oi)]+'"';
+    }
+  }catch(e){}
+  return '';
+}
+
+// Routing maps across the full Pre-A1 … C2 ladder.
+const UPMAP={'PreA1_Route':'A1_Route','A1_Route':'A2_Route','A2_Route':'B1_Route','B1_Route':'B2_Route','B2_Route':'C1_Route','C1_Route':'C2_Route','C2_Route':'C2_Route'};
+const DOWNMAP={'C2_Route':'C1_Route','C1_Route':'B2_Route','B2_Route':'B1_Route','B1_Route':'A2_Route','A2_Route':'A1_Route','A1_Route':'PreA1_Route','PreA1_Route':'PreA1_Route'};
+const CONFIRM={'Pre-A1':'PreA1_Confirm','A1':'A1_Confirm','A2':'A2_Confirm','B1':'B1_Confirm','B2':'B2_Confirm','C1':'C1_Confirm','C2':'C2_Confirm'};
+
+function submitRound(){
+  if(submitting)return;submitting=true;
+  const node=BANK[state.node];
+  const wraps=[...document.querySelectorAll('.gitem')];
+  let score=0,unfinished=0,detail=[],responses=[];
+  wraps.forEach((w,i)=>{const r=gradeItem(w,node.items[i]);const tag=(r===null?'un':(r?'ok':'no'));detail.push(tag);if(r===true)score++;if(r===null)unfinished++;responses.push(readItemResponse(w,node.items[i]));});
+  const passed=score>=3;
+  state.scoreHist.push({node:state.node,level:node.level,score:score,unfinished:unfinished,passed:passed,
+    targets:node.items.map((it,i)=>({target:it.target,type:it.type,result:detail[i],response:responses[i]}))});
+
+  let nextAction;
+  if(state.round>=4){
+    // Round 4 = confirmation. Finalise the level from the confirm node, then
+    // apply a cumulative correction so a strong overall performer is not capped
+    // by one weak early round, and a weak one is not over-promoted by a lucky round.
+    let finalLevel = passed ? node.level : stepLevel(node.level,-1);
+    finalLevel = applyCumulativeCorrection(finalLevel);
+    state.finalLevel=finalLevel;
+    nextAction=()=>finishTest(finalLevel);
+  } else if(state.round===3){
+    // Round 3 result sets the band; Round 4 confirms it at that band.
+    const settle = passed ? stepLevel(node.level,1) : stepLevel(node.level,-1);
+    const next = CONFIRM[settle] || CONFIRM[node.level];
+    nextAction=()=>{state.round++;state.node=next;renderRound();};
+  } else {
+    // Rounds 1 & 2: routing. Move up or down one band among the Route nodes.
+    const next = passed ? (UPMAP[state.node]||state.node) : (DOWNMAP[state.node]||state.node);
+    nextAction=()=>{state.round++;state.node=next;renderRound();};
+  }
+  showTile(score,passed,detail,state.round>=4);
+  document.getElementById('tile-next').onclick=()=>{hideTile();nextAction();};
+}
+
+// Breaks the round-1 ceiling: if every round was passed comfortably (>=4/5) the student
+// may step up one band; if every round was failed badly (<=1/5) they step down one.
+function applyCumulativeCorrection(level){
+  const h=state.scoreHist;
+  if(h.length<4) return level;
+  const allStrong=h.every(r=>r.score>=4);
+  const allWeak=h.every(r=>r.score<=1);
+  if(allStrong) return stepLevel(level,1);
+  if(allWeak)   return stepLevel(level,-1);
+  return level;
+}
+
+/* ===== pop-up tile ===== */
+function showTile(score,passed,detail,isLast){
+  document.getElementById('tile-score').textContent=score+'/5';
+  document.getElementById('tile-score').className='tile-score '+(passed?'pass':'fail');
+  const badge=document.getElementById('tile-badge');badge.textContent=passed?'Round passed':'Keep going';badge.className='tile-badge '+(passed?'pass':'fail');
+  let msg;
+  if(isLast){msg=passed?'Great — this confirms your level.':'We will settle on a slightly lower level.';}
+  else{msg=passed?'You move up to a higher level.':'We will adjust to a more comfortable level.';}
+  document.getElementById('tile-msg').textContent=msg;
+  document.getElementById('tile-items').innerHTML=detail.map((d,i)=>{const m=d==='ok'?'ok':(d==='no'?'no':'un');const sym=d==='ok'?'✓':(d==='no'?'✕':'–');const lab=d==='un'?'Not finished':(d==='ok'?'Correct':'Not correct');return '<div class="tile-q"><span class="mark '+m+'">'+sym+'</span><span class="qlabel">Question '+(i+1)+' — '+lab+'</span></div>';}).join('');
+  document.getElementById('tile-next').innerHTML=(isLast?'See your result':'Next round')+' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  document.getElementById('overlay').classList.remove('hidden');
+}
+function hideTile(){document.getElementById('overlay').classList.add('hidden');}
+
+function returnToDashboard(){
+  try{
+    if(window.parent&&window.parent!==window){
+      window.parent.postMessage({type:'cefr_return_dashboard'},'*');
+      return;
+    }
+  }catch(e){}
+  restart();
+}
+function restart(){state={round:1,node:'B1_Route',levelReached:'B1',scoreHist:[]};submitting=false;hideTile();document.getElementById('results-screen').classList.add('hidden');document.getElementById('round-screen').classList.remove('hidden');renderRound();}
+
+function reportToHub(level,payload){
+  try {
+    if(window.parent&&window.parent!==window&&location.hash.indexOf('hub=1')>=0){
+      window.parent.postMessage({
+        type:'cefr_result',
+        level:String(level||''),
+        responses:[],
+        report: payload || {},
+        aiScores: JSON.stringify({})
+      },'*');
+    }
+  }catch(e){}
+}
+
+// Build a per-student narrative from the four grammar rounds.
+function buildNarrative(finalLevel){
+  const wrongTargets=[], rightTargets=[];
+  (state.scoreHist||[]).forEach(r=>(r.targets||[]).forEach(t=>{
+    if(t.result==='no'||t.result==='un') wrongTargets.push(t.target);
+    else if(t.result==='ok') rightTargets.push(t.target);
+  }));
+  const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+  const missed=uniq(wrongTargets).slice(0,8);
+  const mastered=uniq(rightTargets).slice(0,8);
+
+  const strengths = mastered.length
+    ? 'Confident with: '+mastered.join(', ')+'.'
+    : 'No tense items were answered correctly across the rounds.';
+  const weaknesses = missed.length
+    ? 'Review these tense points: '+missed.join(', ')+'.'
+    : 'No recurring tense weaknesses stood out across the rounds.';
+
+  const levelHint={
+    'Pre-A1':'master the present simple of "be" and basic verbs, and the present continuous for "right now"',
+    'A1':'contrast the present simple, present continuous, and past simple with clear time markers',
+    'A2':'strengthen the past simple of irregular verbs and start using the past continuous for interrupted actions',
+    'B1':'practise the past perfect and present perfect continuous, and notice how they sequence past events',
+    'B2':'work on the future perfect, future continuous, and past perfect continuous, plus mixed conditionals',
+    'C1':'refine conditional inversions, the subjunctive, and emphatic structures with negative adverbials',
+    'C2':'polish advanced subjunctives, passive subjunctives, and complex negative inversions for formal register'
+  };
+  const fi=FULL_ORDER.indexOf(finalLevel);
+  const nextUp = FULL_ORDER[Math.min(FULL_ORDER.length-1, (fi<0?3:fi)+1)] || finalLevel;
+  const nextSteps = 'To move toward '+nextUp+', '+(levelHint[finalLevel]||levelHint['B1'])+'.';
+
+  return {
+    finalLevel, strengths, weaknesses, nextSteps,
+    grammarMissed: missed, grammarMastered: mastered
+  };
+}
+
+function finishTest(finalLevel){
+  document.getElementById('round-screen').classList.add('hidden');
+  const gs=document.getElementById('grading-screen');
+  gs.classList.remove('hidden');
+  scrollTopNow();
+
+  const cefrToNum={'Pre-A1':0,'A1':16,'A2':33,'B1':50,'B2':67,'C1':83,'C2':100};
+  const narrative=buildNarrative(finalLevel);
+  const fillPct=cefrToNum[finalLevel]!==undefined?cefrToNum[finalLevel]:50;
+
+  const totalCorrect=(state.scoreHist||[]).reduce((a,r)=>a+r.score,0);
+  const totalAsked=(state.scoreHist||[]).length*5;
+
+  const fbLine=(text,color)=>text?`<p class="feedback-text" style="border-left:3px solid ${color};">${esc(text)}</p>`:'';
+
+  // Per-round summary rows.
+  const roundRows=(state.scoreHist||[]).map((r,i)=>`
+    <tr>
+      <td style="width:18%;"><strong>Round ${i+1}</strong></td>
+      <td style="width:22%;">${esc(r.level)}</td>
+      <td><div class="bar-wrap" style="margin-bottom:0;"><div class="bar-fill" style="width:${r.score*20}%;"></div></div></td>
+      <td style="width:14%;text-align:right;"><strong>${r.score}/5</strong></td>
+    </tr>`).join('');
+
+  const panesHTML=`
+    <div class="pane overall-pane">
+      <div class="pane-title">Overall CEFR Level <span class="badge">${finalLevel}</span></div>
+      <p style="margin-top:0;">Your result for the adaptive tenses assessment.</p>
+      <div style="margin: 18px 0 10px;">
+        <div class="bar-wrap" style="height:20px; border-radius:10px;">
+            <div class="bar-fill" style="width: ${Math.max(0, Math.min(100, fillPct))}%; border-radius:10px;"></div>
+        </div>
+        <div class="scale" id="scale">
+            ${FULL_ORDER.map(st => '<span class="step'+(st === finalLevel ? ' on' : '')+'">'+st+'</span>').join('')}
+        </div>
+      </div>
+      <p class="weight-note" style="text-align:center;">You answered ${totalCorrect} of ${totalAsked} grammar items correctly across four adaptive rounds.</p>
+    </div>
+
+    <div class="pane">
+      <div class="pane-title">Round-by-round performance</div>
+      <p style="color:var(--ink-soft); font-size: 0.95rem; margin:0 0 4px;">How you scored as the test adapted its difficulty.</p>
+      <table class="report-table"><tbody>${roundRows}</tbody></table>
+    </div>
+
+    <div class="pane">
+      <div class="pane-title">What you handled well</div>
+      ${fbLine(narrative.strengths, 'var(--good)')}
+    </div>
+
+    <div class="pane">
+      <div class="pane-title">Tenses to review</div>
+      ${fbLine(narrative.weaknesses, 'var(--accent)')}
+    </div>
+
+    <div class="pane">
+      <div class="pane-title">Next steps</div>
+      <p class="feedback-text" style="border-left:3px solid var(--gold);">${esc(narrative.nextSteps)}</p>
+    </div>
+  `;
+
+  gs.classList.add('hidden');
+  document.getElementById('report-panes').innerHTML=panesHTML;
+  document.getElementById('results-screen').classList.remove('hidden');
+  document.getElementById('results-screen').classList.add('fade');
+
+  const roundResponses=(state.scoreHist||[]).map((r,ri)=>({
+    round: ri+1, node: r.node, level: r.level, score: r.score,
+    items:(r.targets||[]).map((t,ti)=>({n:ti+1,target:t.target,type:t.type,answer:t.response||'',result:t.result}))
+  }));
+
+  reportToHub(finalLevel,{
+    finalLevel: finalLevel,
+    totalCorrect: totalCorrect,
+    totalAsked: totalAsked,
+    narrative: narrative,
+    roundResponses: roundResponses
+  });
+  scrollTopNow();
+}
+
+window.startTest=startTest;
+window.submitRound=submitRound;
+window.returnToDashboard=returnToDashboard;
+})();
+</script>
+</body></html>
